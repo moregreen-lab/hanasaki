@@ -1,0 +1,678 @@
+@charset "UTF-8";
+
+:root {
+  --hm-ink: #2B2B2B;
+  --hm-deep: #1A1A1A;
+  --hm-ivory: #F7F3ED;
+  --hm-sand: #EFE7DB;
+  --hm-beige: #D8C7AE;
+  --hm-moss: #66785F;
+  --hm-brown: #8A6A4A;
+  --hm-gold: #C9B37E;
+  --hm-white: #FFFFFF;
+  --hm-line: rgba(43,43,43,.12);
+  --hm-shadow: 0 25px 70px rgba(0,0,0,.12);
+  --hm-shadow-soft: 0 18px 40px rgba(0,0,0,.08);
+  --hm-container: min(1200px, calc(100vw - 48px));
+  --hm-duration: .6s;
+  --hm-ease: cubic-bezier(.22,.61,.36,1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#hanasaki-top-renewal.hm-page {
+  color: var(--hm-ink);
+  background: var(--hm-ivory);
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  line-height: 1.95;
+  letter-spacing: .04em;
+  overflow: hidden;
+}
+
+#hanasaki-top-renewal *,
+#hanasaki-top-renewal *::before,
+#hanasaki-top-renewal *::after {
+  box-sizing: border-box;
+}
+
+#hanasaki-top-renewal img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+#hanasaki-top-renewal a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#hanasaki-top-renewal h1,
+#hanasaki-top-renewal h2,
+#hanasaki-top-renewal h3,
+#hanasaki-top-renewal h4,
+#hanasaki-top-renewal .hm-serif {
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-weight: 400;
+  letter-spacing: .08em;
+  line-height: 1.45;
+  margin: 0;
+  color: var(--hm-deep);
+}
+
+#hanasaki-top-renewal p {
+  margin: 0;
+}
+
+#hanasaki-top-renewal .hm-container {
+  width: var(--hm-container);
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
+}
+
+#hanasaki-top-renewal .hm-section {
+  position: relative;
+  padding: clamp(80px,10vw,160px) 0;
+}
+
+#hanasaki-top-renewal .hm-label {
+  display: inline-block;
+  margin: 0 0 18px;
+  color: var(--hm-brown);
+  font-size: 12px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+#hanasaki-top-renewal .hm-title {
+  font-size: clamp(30px,4.6vw,66px);
+  line-height: 1.35;
+  margin: 0 0 24px;
+}
+
+#hanasaki-top-renewal .hm-text {
+  font-size: clamp(15px,1.35vw,18px);
+  color: rgba(43,43,43,.82);
+}
+
+#hanasaki-top-renewal .hm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+#hanasaki-top-renewal .hm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border: 1px solid rgba(255,255,255,.42);
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  transition: transform .35s ease, background .35s ease, border-color .35s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#hanasaki-top-renewal .hm-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,.14);
+}
+
+#hanasaki-top-renewal .hm-btn--dark {
+  border-color: rgba(43,43,43,.14);
+  color: var(--hm-deep);
+  background: rgba(255,255,255,.78);
+}
+
+#hanasaki-top-renewal .hm-btn--dark:hover {
+  background: #fff;
+}
+
+/* Hero */
+#hanasaki-top-renewal .hm-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: stretch;
+  isolation: isolate;
+  background: #111;
+}
+
+#hanasaki-top-renewal .hm-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+#hanasaki-top-renewal .hm-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  will-change: transform;
+  transition: transform .2s linear;
+  filter: saturate(.94) contrast(1.02) brightness(.92);
+}
+
+#hanasaki-top-renewal .hm-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10,10,10,.18) 0%, rgba(10,10,10,.26) 48%, rgba(10,10,10,.58) 100%);
+}
+
+#hanasaki-top-renewal .hm-hero__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: .08;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.35) 0 1px, transparent 1px),
+    radial-gradient(circle at 80% 30%, rgba(255,255,255,.24) 0 1px, transparent 1px),
+    radial-gradient(circle at 40% 70%, rgba(255,255,255,.22) 0 1px, transparent 1px),
+    radial-gradient(circle at 60% 50%, rgba(255,255,255,.18) 0 1px, transparent 1px);
+  background-size: 180px 180px, 220px 220px, 260px 260px, 200px 200px;
+}
+
+#hanasaki-top-renewal .hm-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: var(--hm-container);
+  margin-inline: auto;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(88px,8vw,120px) 0 clamp(64px,7vw,88px);
+}
+
+#hanasaki-top-renewal .hm-hero__frame {
+  width: min(760px,100%);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 24px 30px;
+  align-items: end;
+  padding: clamp(24px,3vw,42px);
+  background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+  border: 1px solid rgba(255,255,255,.24);
+  box-shadow: var(--hm-shadow);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+#hanasaki-top-renewal .hm-hero__vertical {
+  grid-row: 1 / span 4;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  color: #fff;
+  font-size: clamp(42px,7vw,88px);
+  line-height: 1;
+  letter-spacing: .22em;
+  margin: 0;
+}
+
+#hanasaki-top-renewal .hm-hero__eyebrow {
+  color: rgba(255,255,255,.82);
+  font-size: 11px;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+}
+
+#hanasaki-top-renewal .hm-hero__lead {
+  color: #fff;
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(24px,3vw,40px);
+  line-height: 1.6;
+  letter-spacing: .12em;
+}
+
+#hanasaki-top-renewal .hm-hero__desc {
+  color: rgba(255,255,255,.9);
+  font-size: 14px;
+  line-height: 2;
+}
+
+#hanasaki-top-renewal .hm-scroll {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  z-index: 2;
+  color: rgba(255,255,255,.75);
+  font-size: 11px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  writing-mode: vertical-rl;
+}
+
+#hanasaki-top-renewal .hm-scroll::before {
+  content: "";
+  width: 1px;
+  height: 74px;
+  background: rgba(255,255,255,.4);
+  display: block;
+}
+
+/* About */
+#hanasaki-top-renewal .hm-about {
+  background: linear-gradient(180deg, #f2ece3 0%, var(--hm-ivory) 100%);
+}
+
+#hanasaki-top-renewal .hm-about__grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(320px,.9fr);
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+
+#hanasaki-top-renewal .hm-about__main {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+#hanasaki-top-renewal .hm-about__main img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  box-shadow: var(--hm-shadow-soft);
+}
+
+#hanasaki-top-renewal .hm-about__copy {
+  position: relative;
+  z-index: 3;
+  margin-left: -8%;
+  padding: clamp(28px,4vw,56px);
+  background: rgba(255,255,255,.86);
+  box-shadow: var(--hm-shadow);
+  border: 1px solid rgba(43,43,43,.08);
+}
+
+#hanasaki-top-renewal .hm-about__copy .hm-title {
+  font-size: clamp(28px,4vw,54px);
+  margin-bottom: 18px;
+}
+
+#hanasaki-top-renewal .hm-about__copy p + p {
+  margin-top: 14px;
+}
+
+#hanasaki-top-renewal .hm-about__quote {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hm-line);
+  color: var(--hm-brown);
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+
+#hanasaki-top-renewal .hm-about__sub {
+  position: absolute;
+  left: 8%;
+  bottom: -54px;
+  z-index: 2;
+  width: min(300px,28vw);
+  margin: 0;
+  border: 8px solid rgba(247,243,237,.98);
+  box-shadow: var(--hm-shadow);
+}
+
+#hanasaki-top-renewal .hm-about__sub img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* Services */
+#hanasaki-top-renewal .hm-services {
+  background: var(--hm-white);
+}
+
+#hanasaki-top-renewal .hm-services__head {
+  display: grid;
+  grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+  gap: 28px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+
+#hanasaki-top-renewal .hm-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 28px;
+}
+
+#hanasaki-top-renewal .hm-card {
+  background: #fff;
+  border: 1px solid rgba(43,43,43,.08);
+  box-shadow: var(--hm-shadow-soft);
+  overflow: hidden;
+  transition: transform .45s var(--hm-ease), box-shadow .45s var(--hm-ease);
+}
+
+#hanasaki-top-renewal .hm-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(0,0,0,.10);
+}
+
+#hanasaki-top-renewal .hm-card__media {
+  margin: 0;
+  overflow: hidden;
+  background: #ddd;
+}
+
+#hanasaki-top-renewal .hm-card__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 1.2s ease;
+}
+
+#hanasaki-top-renewal .hm-card:hover .hm-card__media img {
+  transform: scale(1.07);
+}
+
+#hanasaki-top-renewal .hm-card__body {
+  padding: 24px 24px 28px;
+}
+
+#hanasaki-top-renewal .hm-card__kicker {
+  font-size: 11px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--hm-brown);
+  margin-bottom: 10px;
+}
+
+#hanasaki-top-renewal .hm-card__title {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+#hanasaki-top-renewal .hm-card__text {
+  color: rgba(43,43,43,.8);
+}
+
+#hanasaki-top-renewal .hm-card__more {
+  margin-top: 18px;
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: .22em;
+  color: var(--hm-moss);
+  border-bottom: 1px solid rgba(102,120,95,.35);
+  padding-bottom: 3px;
+}
+
+/* Journal */
+#hanasaki-top-renewal .hm-journal {
+  background: linear-gradient(180deg, var(--hm-ivory) 0%, #efe8de 100%);
+}
+
+#hanasaki-top-renewal .hm-journal__head {
+  display: grid;
+  grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+  gap: 28px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+
+#hanasaki-top-renewal .hm-posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 28px;
+}
+
+#hanasaki-top-renewal .hm-post {
+  background: rgba(255,255,255,.82);
+  border: 1px solid rgba(43,43,43,.08);
+  box-shadow: 0 14px 30px rgba(0,0,0,.05);
+  overflow: hidden;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+#hanasaki-top-renewal .hm-post__thumb {
+  aspect-ratio: 4 / 3;
+  background: #d8d1c8;
+  overflow: hidden;
+}
+
+#hanasaki-top-renewal .hm-post__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s ease;
+}
+
+#hanasaki-top-renewal .hm-post:hover .hm-post__thumb img {
+  transform: scale(1.05);
+}
+
+#hanasaki-top-renewal .hm-post__body {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+#hanasaki-top-renewal .hm-post__cat {
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--hm-brown);
+  margin-bottom: 10px;
+}
+
+#hanasaki-top-renewal .hm-post__title {
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 23px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+#hanasaki-top-renewal .hm-post__date {
+  font-size: 12px;
+  color: rgba(43,43,43,.55);
+  margin-bottom: 12px;
+}
+
+#hanasaki-top-renewal .hm-post__excerpt {
+  color: rgba(43,43,43,.8);
+  font-size: 14px;
+  flex: 1;
+}
+
+#hanasaki-top-renewal .hm-post__more {
+  margin-top: 18px;
+  font-size: 12px;
+  letter-spacing: .2em;
+  color: var(--hm-moss);
+  display: inline-block;
+  border-bottom: 1px solid rgba(102,120,95,.35);
+  padding-bottom: 3px;
+  align-self: flex-start;
+}
+
+#hanasaki-top-renewal .hm-posts__loading {
+  padding: 24px 0 0;
+  color: rgba(43,43,43,.6);
+  font-size: 14px;
+}
+
+/* Bottom CTA */
+#hanasaki-top-renewal .hm-floating {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  background: rgba(24,24,24,.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 12px;
+  box-shadow: 0 18px 45px rgba(0,0,0,.22);
+}
+
+#hanasaki-top-renewal .hm-floating__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  min-height: 74px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.03);
+  transition: background .3s ease, transform .3s ease;
+}
+
+#hanasaki-top-renewal .hm-floating__item:hover {
+  background: rgba(255,255,255,.08);
+  transform: translateY(-2px);
+}
+
+#hanasaki-top-renewal .hm-floating__thumb {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  overflow: hidden;
+  background: #555;
+}
+
+#hanasaki-top-renewal .hm-floating__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#hanasaki-top-renewal .hm-floating__meta {
+  min-width: 0;
+}
+
+#hanasaki-top-renewal .hm-floating__eyebrow {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.65);
+  margin-bottom: 4px;
+}
+
+#hanasaki-top-renewal .hm-floating__title {
+  display: block;
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #fff;
+}
+
+#hanasaki-top-renewal .hm-floating__close {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+}
+
+/* Reveal */
+#hanasaki-top-renewal [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity var(--hm-duration) var(--hm-ease), transform var(--hm-duration) var(--hm-ease);
+}
+
+#hanasaki-top-renewal [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  #hanasaki-top-renewal .hm-service-grid,
+  #hanasaki-top-renewal .hm-posts {
+    grid-template-columns: 1fr 1fr;
+  }
+  #hanasaki-top-renewal .hm-floating {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  #hanasaki-top-renewal .hm-about__grid,
+  #hanasaki-top-renewal .hm-services__head,
+  #hanasaki-top-renewal .hm-journal__head {
+    grid-template-columns: 1fr;
+  }
+  #hanasaki-top-renewal .hm-about__copy {
+    margin-left: 0;
+  }
+  #hanasaki-top-renewal .hm-about__sub {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: min(320px,70%);
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --hm-container: min(100vw - 32px, 100%);
+  }
+  #hanasaki-top-renewal .hm-section {
+    padding: 72px 0;
+  }
+  #hanasaki-top-renewal .hm-hero__inner {
+    padding: 88px 0 48px;
+  }
+  #hanasaki-top-renewal .hm-hero__frame {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  #hanasaki-top-renewal .hm-hero__vertical {
+    writing-mode: horizontal-tb;
+    font-size: clamp(34px,11vw,52px);
+    letter-spacing: .16em;
+  }
+  #hanasaki-top-renewal .hm-hero__lead {
+    font-size: 24px;
+  }
+  #hanasaki-top-renewal .hm-scroll {
+    display: none;
+  }
+  #hanasaki-top-renewal .hm-service-grid,
+  #hanasaki-top-renewal .hm-posts {
+    grid-template-columns: 1fr;
+  }
+  #hanasaki-top-renewal .hm-floating {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+  #hanasaki-top-renewal .hm-floating__item {
+    min-height: 68px;
+  }
+}
